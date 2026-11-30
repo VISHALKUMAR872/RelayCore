@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "relaycore"
+version = "0.1.0"
+description = "RelayCore multi-agent fintech customer-operations voice platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.163.1",
+    "uvicorn[standard]==0.42.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "SQLAlchemy==2.0.58",
+    "asyncpg==0.32.0",
+    "alembic==1.20.0",
+    "redis==8.2.0",
+    "pgvector==0.5.1",
+    "livekit-agents==1.8.13",
+    "livekit-api==1.2.3",
+    "livekit-plugins-deepgram==1.8.13",
+    "livekit-plugins-openai==1.8.13",
+    "livekit-plugins-cartesia==1.8.13",
+    "livekit-plugins-silero==1.8.3",
+    "openai==3.57.0",
+    "opentelemetry-api==1.45.1",
+    "opentelemetry-sdk==1.45.1",
+    "opentelemetry-exporter-otlp-proto-http==1.45.1",
+]
+
+[project.scripts]
+relaycore-seed = "relaycore.scripts.seed_demo:main"
+relaycore-evaluate = "relaycore.scripts.run_evaluation:main"
+relaycore-eval-llm = "relaycore.scripts.run_llm_eval:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "httpx==0.28.1",
+    "ruff==0.17.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/relaycore"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_default_fixture_loop_scope = "function"
